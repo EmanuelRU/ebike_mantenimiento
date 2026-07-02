@@ -1,0 +1,40 @@
+flowchart TD
+    A[Inicio] --> B[Usuario accede al sistema]
+    B --> C{¿Cuenta existente?}
+    C -->|No| D[Registrarse como usuario]
+    C -->|Sí| E[Iniciar sesión]
+    D --> E
+    E --> F{¿Credenciales válidas?}
+    F -->|No| E
+    F -->|Sí| G[Dashboard por rol]
+    G --> H[Buscar bicicleta disponible]
+    H --> I{¿Hay bicicleta?}
+    I -->|No| J[Solicitar en otra estación]
+    I -->|Sí| K[Seleccionar bicicleta y tarifa]
+    K --> L[Realizar pago]
+    L --> M{¿Pago aprobado?}
+    M -->|No| L
+    M -->|Sí| N[Crear alquiler y generar QR]
+    N --> O[Desbloquear bicicleta]
+    O --> P[Usuario usa la bicicleta]
+    P --> Q[Finalizar uso y devolver a estación]
+    Q --> R[Registrar transacción y cerrar alquiler]
+    R --> S[Fin]
+
+    subgraph Mantenimiento
+        T[Técnico recibe bicicleta] --> U[Diagnosticar falla]
+        U --> V[Crear orden de mantenimiento]
+        V --> W[Asignar repuestos]
+        W --> X[Ejecutar reparación]
+        X --> Y{¿Reparado?}
+        Y -->|No| V
+        Y -->|Sí| Z[Marcar como listo y liberar bicicleta]
+        Z --> S
+    end
+
+    subgraph Administración
+        AA[Administrador/Gerente] --> AB[Gestionar usuarios y roles]
+        AB --> AC[Gestionar estaciones y tarifas]
+        AC --> AD[Consultar reportes y auditoría]
+        AD --> S
+    end

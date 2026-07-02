@@ -1,0 +1,19 @@
+{
+  "name": "ebike_mantenimiento",
+  "version": "1.0.0",
+  "description": "Sistema integral de gestión de mantenimiento y taller para bicicletas eléctricas (e-Bikes), desarrollado con arquitectura **MVC ligera** en **PHP 8 + MySQL (PDO) + JavaScript Vanilla + Tailwind CSS**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "css:build": "npx @tailwindcss/cli -i ./frontend/assets/css/input.css -o ./frontend/assets/css/output.css --minify",
+    "css:watch": "npx @tailwindcss/cli -i ./frontend/assets/css/input.css -o ./frontend/assets/css/output.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
