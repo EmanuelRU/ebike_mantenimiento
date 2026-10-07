@@ -1,19 +1,12 @@
 {
-  "name": "ebike_mantenimiento",
+  "name": "ems-ebike",
   "version": "1.0.0",
-  "description": "Sistema integral de gestión de mantenimiento y taller para bicicletas eléctricas (e-Bikes), desarrollado con arquitectura **MVC ligera** en **PHP 8 + MySQL (PDO) + JavaScript Vanilla + Tailwind CSS**.",
-  "main": "index.js",
+  "description": "Sistema de gestión de mantenimiento para bicicletas eléctricas (e-Bikes)",
+  "main": "frontend/index.php",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "css:build": "npx @tailwindcss/cli -i ./frontend/assets/css/input.css -o ./frontend/assets/css/output.css --minify",
-    "css:watch": "npx @tailwindcss/cli -i ./frontend/assets/css/input.css -o ./frontend/assets/css/output.css --watch"
+    "dev": "echo \"Servidor PHP sugerido: php -S localhost:8000 -t frontend\"",
+    "lint": "echo \"Revisar archivos PHP y JS\""
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
-  }
+  "keywords": ["ebike", "mantenimiento", "php", "mysql"],
+  "author": "Emanuel Rueda"
 }
