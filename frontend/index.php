@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-if (!isset($_SESSION['user']) && basename($_SERVER['PHP_SELF']) !== 'login.php') {
+if (!isset($_SESSION['user'])) {
     header('Location: views/login.php');
     exit;
 }
