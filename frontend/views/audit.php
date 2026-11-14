@@ -92,7 +92,7 @@ if (!isset($_SESSION["id_usuarios"])) {
     </a>
     <?php if ($_SESSION["rol"] === "Administrador"): ?>
       <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="register.php">
-        <span class="material-symbols-outlined text-[20px]">person_add</span> Registrar Técnico
+        <span class="material-symbols-outlined text-[20px]">person_add</span> Registrar Tecnico
       </a>
       <?php endif; ?>
     <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="maintenance.php">
