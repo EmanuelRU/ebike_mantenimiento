@@ -17,8 +17,51 @@ if (!isset($_SESSION["id_usuarios"])) {
   <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="../assets/css/output.css"/>
   <link rel="stylesheet" href="../assets/css/styles.css"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#141d20", "secondary-container": "#abf4ac", "primary-fixed": "#d7e4ec",
+            "outline": "#73787a", "on-primary-fixed-variant": "#3c494f", "surface-dim": "#d8dadb",
+            "secondary-fixed-dim": "#90d792", "surface-container": "#eceeef", "on-primary": "#ffffff",
+            "on-surface-variant": "#43474a", "error-container": "#ffdad6", "surface-container-highest": "#e1e3e4",
+            "on-primary-fixed": "#111d23", "tertiary": "#151d20", "on-secondary-container": "#2e7238",
+            "primary-container": "#263238", "on-tertiary-fixed-variant": "#3f484c", "inverse-on-surface": "#eff1f2",
+            "secondary": "#286b33", "on-error-container": "#93000a", "on-background": "#191c1d",
+            "surface-variant": "#e1e3e4", "on-secondary": "#ffffff", "on-surface": "#191c1d", "error": "#ba1a1a",
+            "secondary-fixed": "#abf4ac", "primary-fixed-dim": "#bbc8d0", "surface-tint": "#546067",
+            "inverse-primary": "#bbc8d0", "tertiary-fixed": "#dbe4e8", "inverse-surface": "#2e3132",
+            "on-tertiary-container": "#919a9e", "on-error": "#ffffff", "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#002107", "surface-container-high": "#e6e8e9", "surface-bright": "#f8fafb",
+            "tertiary-fixed-dim": "#bfc8cc", "on-primary-container": "#8d9aa1", "tertiary-container": "#293235",
+            "outline-variant": "#c3c7ca", "primary": "#111d23", "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f5", "surface": "#f8fafb", "background": "#f8fafb",
+            "on-secondary-fixed-variant": "#07521d"
+          },
+          borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+          spacing: { gutter: "24px", md: "24px", "margin-desktop": "64px", sm: "12px", lg: "48px", xs: "4px", base: "8px", "margin-mobile": "16px", xl: "80px" },
+          fontFamily: {
+            "label-sm": ["Inter"], "headline-lg": ["Montserrat"], "body-md": ["Inter"], "body-lg": ["Inter"],
+            "label-md": ["Inter"], "headline-lg-mobile": ["Montserrat"], "display-lg": ["Montserrat"], "headline-md": ["Montserrat"]
+          },
+          fontSize: {
+            "label-sm": ["12px", { lineHeight: "16px", fontWeight: "600" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }]
+          }
+        }
+      }
+    }
+  </script>
 </head>
 <body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
   <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm px-margin-mobile py-sm flex justify-between items-center transition-all duration-300">
