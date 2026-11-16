@@ -86,26 +86,6 @@ if (!isset($_SESSION["id_usuarios"])) {
     <div id="timeline-container" class="relative"></div>
   </main>
 
-  <nav class="hidden md:flex items-center justify-end gap-6 w-full">
-    <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="../index.php">
-      <span class="material-symbols-outlined text-[20px]">home</span> Inicio
-    </a>
-    <?php if ($_SESSION["rol"] === "Administrador"): ?>
-      <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="register.php">
-        <span class="material-symbols-outlined text-[20px]">person_add</span> Registrar Técnico
-      </a>
-      <?php endif; ?>
-    <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="maintenance.php">
-      <span class="material-symbols-outlined text-[20px] icon-fill">build_circle</span> Mantenimiento
-    </a>
-    <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="inventory.php">
-      <span class="material-symbols-outlined text-[20px]">inventory_2</span> Inventario
-    </a>
-    <a class="flex items-center gap-2 text-secondary scale-95 duration-150 px-3 py-2 rounded-lg font-label-md text-label-md bg-secondary-container/20 mr-5" href="audit.php">
-      <span class="material-symbols-outlined text-[20px]">history</span> Auditoría
-    </a>
-  </nav>
-
   <script src="../assets/js/data.js"></script>
   <script src="../assets/js/components.js"></script>
   <script src="../assets/js/chart.umd.min.js"></script>
