@@ -30,10 +30,10 @@ if (!isset($_SESSION["id_usuarios"])) {
       </a>
       <?php if ($_SESSION["rol"] === "Administrador"): ?>
       <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="register.php">
-        <span class="material-symbols-outlined text-[20px]">person_add</span> Registrar Técnico
+        <span class="material-symbols-outlined text-[20px]">person_add</span> Registrar Tecnico
       </a>
       <a class="flex items-center gap-2 text-outline hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg font-label-md text-label-md" href="deactivate.php">
-        <span class="material-symbols-outlined text-[20px]">no_accounts</span> Desactivar Técnico
+        <span class="material-symbols-outlined text-[20px]">no_accounts</span> Desactivar Tecnico
       </a>
       <?php endif; ?>
       <a class="flex items-center gap-2 text-secondary scale-95 duration-150 px-3 py-2 rounded-lg font-label-md text-label-md bg-secondary-container/20" href="maintenance.php">
@@ -91,7 +91,7 @@ if (!isset($_SESSION["id_usuarios"])) {
           </span>
         </div>
       </div>
-      <p class="text-on-surface-variant max-w-2xl">Complete el diagnóstico y seleccione los repuestos necesarios para registrar o actualizar el mantenimiento.</p>
+      <p class="text-on-surface-variant max-w-2xl">Complete el diagnostico y seleccione los repuestos necesarios para registrar o actualizar el mantenimiento.</p>
     </div>
 
     <form action="../../controllers/MaintenanceController.php?action=guardar" method="POST" id="maintenance-form">
