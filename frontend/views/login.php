@@ -28,7 +28,7 @@ include("../../config/procesarLogin.php");
         </div>
 
         <div class="info-box">
-            <strong>Ingrese su correo y contraseña institucional<br>para acceder al sistema EMS</strong>
+            <strong>Ingrese su correo y contraseña<br>para acceder al sistema EMS</strong>
         </div>
 
         <?php if (!empty($errores["general"])): ?>
@@ -66,6 +66,13 @@ include("../../config/procesarLogin.php");
         </form>
 
     </div>
+    
+    <script>
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function () {
+            window.location.replace("login.php");
+        };
+    </script>
 
 </body>
 </html>

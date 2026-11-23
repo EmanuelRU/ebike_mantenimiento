@@ -651,7 +651,7 @@ CREATE TRIGGER `trg_bicicleta_mantenimiento` AFTER INSERT ON `mantenimientos` FO
     IF NEW.id_bicicleta IS NOT NULL AND NEW.estado IN ('pendiente', 'en_proceso', 'critico') THEN
         UPDATE bicicletas 
         SET estado = 'mantenimiento' 
-        WHERE id_bicicleta = NEW.id_bicicleta;s
+        WHERE id_bicicleta = NEW.id_bicicleta;
     END IF;
 END
 $$
@@ -673,9 +673,10 @@ COMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 
 USE `ebike_mantenimiento`;
+SELECT * FROM usuarios WHERE nombre = 'Liliana';
 SELECT * FROM usuarios WHERE nombre = 'Emanuel';
 SELECT * FROM inventario_costos_arreglos;
-
+SELECT * FROM usuarios;
 DESCRIBE usuarios;
 
 UPDATE usuarios SET estado = 'activo' WHERE id_usuarios = 6;

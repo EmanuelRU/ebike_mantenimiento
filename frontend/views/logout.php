@@ -32,5 +32,12 @@
         <p class="footer-text">Gracias por su servicio en EMS</p>
     </div>
 
+    <script>
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function () {
+            window.location.replace("login.php");
+        };
+    </script>
+
 </body>
 </html>
