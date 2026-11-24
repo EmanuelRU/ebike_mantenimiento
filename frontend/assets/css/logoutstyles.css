@@ -41,6 +41,45 @@ body {
     padding: 20px;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.25), rgba(240, 244, 248, 0.35)),
+        url('../img/logout_img.jpg');
+    
+    /* Cobertura total y centrado responsive */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    
+    /* Efecto de desenfoque de cámara (Bokeh) */
+    filter: blur(6px);
+    
+    /* Escala para eliminar márgenes blancos difuminados en las esquinas */
+    transform: scale(1.05);
+    transform-origin: center;
+    will-change: transform, filter;
+}
+/* Asegurar que el contenedor flote limpiamente sobre el fondo desenfocado */
+.contenedor {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-cont);
+    padding: 35px 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
 .card-container {
     background: var(--card-bg);
     width: 100%;
