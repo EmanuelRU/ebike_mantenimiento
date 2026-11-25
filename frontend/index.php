@@ -100,7 +100,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
     </div>
 
     <!-- Entregas Programadas -->
-    <div onclick="navigateTo('views/maintenance.php')" class="cursor-pointer animate-slide-up-fade delay-200 bg-surface-tint text-on-primary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
+    <div onclick="navigateTo('views/cajetilla2.php')" class="cursor-pointer animate-slide-up-fade delay-200 bg-surface-tint text-on-primary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
       <div class="flex items-start justify-between mb-3">
         <p class="font-label-md text-label-md text-on-primary/80">Entregas Programadas</p>
         <span class="material-symbols-outlined text-on-primary/60 text-[28px]">checklist</span>
