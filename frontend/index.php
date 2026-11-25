@@ -87,7 +87,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
   <div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
 
     <!-- Bicicletas en Taller -->
-    <div onclick="navigateTo('views/maintenance.php')" class="cursor-pointer animate-slide-up-fade delay-100 bg-secondary text-on-secondary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
+    <div onclick="navigateTo('views/cajetilla1.php')" class="cursor-pointer animate-slide-up-fade delay-100 bg-secondary text-on-secondary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
       <div class="flex items-start justify-between mb-3">
         <p class="font-label-md text-label-md text-on-secondary/80">Mantenimientos del equipo</p>
         <span class="material-symbols-outlined text-on-secondary/60 text-[28px]">trending_up</span>
@@ -100,7 +100,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
     </div>
 
     <!-- Entregas Programadas -->
-    <div onclick="navigateTo('views/maintenance.php')" class="cursor-pointer animate-slide-up-fade delay-200 bg-surface-tint text-on-primary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
+    <div onclick="navigateTo('views/cajetilla2.php')" class="cursor-pointer animate-slide-up-fade delay-200 bg-surface-tint text-on-primary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
       <div class="flex items-start justify-between mb-3">
         <p class="font-label-md text-label-md text-on-primary/80">Entregas Programadas</p>
         <span class="material-symbols-outlined text-on-primary/60 text-[28px]">checklist</span>
@@ -111,7 +111,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
     </div>
 
     <!-- Alertas Críticas -->
-    <div onclick="navigateTo('views/maintenance.php')" class="cursor-pointer animate-slide-up-fade delay-300 bg-error text-on-error rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
+    <div onclick="navigateTo('views/cajetilla3.php')" class="cursor-pointer animate-slide-up-fade delay-300 bg-error text-on-error rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
       <div class="flex items-start justify-between mb-3">
         <p class="font-label-md text-label-md text-on-error/80">Alertas Críticas</p>
         <span class="material-symbols-outlined text-on-error/60 text-[28px] animate-pulse">emergency_heat</span>
