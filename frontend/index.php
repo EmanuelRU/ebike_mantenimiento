@@ -87,7 +87,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
   <div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
 
     <!-- Bicicletas en Taller -->
-    <div onclick="navigateTo('views/maintenance.php')" class="cursor-pointer animate-slide-up-fade delay-100 bg-secondary text-on-secondary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
+    <div onclick="navigateTo('views/cajetilla1.php')" class="cursor-pointer animate-slide-up-fade delay-100 bg-secondary text-on-secondary rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
       <div class="flex items-start justify-between mb-3">
         <p class="font-label-md text-label-md text-on-secondary/80">Mantenimientos del equipo</p>
         <span class="material-symbols-outlined text-on-secondary/60 text-[28px]">trending_up</span>
