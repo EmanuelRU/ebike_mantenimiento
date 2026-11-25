@@ -111,7 +111,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
     </div>
 
     <!-- Alertas Críticas -->
-    <div onclick="navigateTo('views/maintenance.php')" class="cursor-pointer animate-slide-up-fade delay-300 bg-error text-on-error rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
+    <div onclick="navigateTo('views/cajetilla3.php')" class="cursor-pointer animate-slide-up-fade delay-300 bg-error text-on-error rounded-xl p-md shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300 relative overflow-hidden">
       <div class="flex items-start justify-between mb-3">
         <p class="font-label-md text-label-md text-on-error/80">Alertas Críticas</p>
         <span class="material-symbols-outlined text-on-error/60 text-[28px] animate-pulse">emergency_heat</span>
