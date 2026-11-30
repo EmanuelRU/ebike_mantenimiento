@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 13, 2026 at 03:03 PM
+-- Generation Time: Nov 30, 2026 at 09:08 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -26,10 +26,6 @@ SET time_zone = "+00:00";
 --
 -- Table structure for table `alquileres`
 --
-
-DROP DATABASE IF EXISTS `ebike_mantenimiento`;
-CREATE DATABASE IF NOT EXISTS `ebike_mantenimiento` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `ebike_mantenimiento`;
 
 CREATE TABLE `alquileres` (
   `id_usuarios` int DEFAULT NULL,
@@ -140,17 +136,17 @@ INSERT INTO `estacion` (`id_estacion`, `nombre_estacion`, `energia_disponible`, 
 
 CREATE TABLE `inventario_costos_arreglos` (
   `id_repuesto` int NOT NULL,
-  `sku` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `nombre_rep` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
-  `categoria` varchar(50) COLLATE utf8mb4_general_ci DEFAULT 'General',
+  `sku` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `nombre_rep` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `categoria` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'General',
   `cantidad_disponible` int DEFAULT '0',
   `stock_minimo` int DEFAULT '5',
   `precio_actual` decimal(10,2) DEFAULT '0.00',
   `costo_repuestos` decimal(10,2) DEFAULT '0.00',
-  `proveedor` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `proveedor` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `costo_mano_obra` decimal(10,2) DEFAULT '0.00',
   `costo_total` decimal(10,2) GENERATED ALWAYS AS ((`costo_repuestos` + `costo_mano_obra`)) STORED,
-  `imagen` varchar(500) COLLATE utf8mb4_general_ci DEFAULT NULL
+  `imagen` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -178,6 +174,14 @@ CREATE TABLE `logs_auditoria` (
   `id_empleado` int DEFAULT NULL,
   `fecha_hora` datetime DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `logs_auditoria`
+--
+
+INSERT INTO `logs_auditoria` (`id_log`, `id_manten`, `estado_anterior`, `estado_nuevo`, `id_empleado`, `fecha_hora`) VALUES
+(6, 12, 'critico', 'en_proceso', 1, '2026-11-30 11:15:31'),
+(7, 12, 'en_proceso', 'listo', 1, '2026-11-30 11:15:34');
 
 -- --------------------------------------------------------
 
@@ -210,7 +214,36 @@ INSERT INTO `mantenimientos` (`id_manten`, `fecha_ingreso`, `id_tecnico`, `diagn
 (9, '2026-09-05 14:00:00', 3, 'Cambio de cadena', 'Preventivo', 'listo', 9.00, '2026-09-06 09:00:00', 4, 5, 'Speed-4'),
 (10, '2026-08-25 16:45:00', 3, 'Lubricación y ajuste general', 'Preventivo', 'listo', 15.00, '2026-08-26 12:00:00', 5, 2, 'City-5'),
 (11, '2026-11-09 20:56:52', 1, 'Lubricación y ajuste general', 'Preventivo Completo', 'pendiente', 34.80, NULL, NULL, NULL, 'City-5'),
-(12, '2026-11-09 20:57:04', 1, 'Lubricación y ajuste general', 'Preventivo Completo', 'critico', 52.20, NULL, NULL, NULL, 'City-5');
+(12, '2026-11-09 20:57:04', 1, 'Lubricación y ajuste general', 'Preventivo Completo', 'listo', 52.20, '2026-11-30 11:15:34', NULL, NULL, 'City-5');
+
+--
+-- Triggers `mantenimientos`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_bicicleta_liberacion` AFTER UPDATE ON `mantenimientos` FOR EACH ROW BEGIN
+    IF NEW.id_bicicleta IS NOT NULL AND NEW.estado = 'listo' AND OLD.estado <> 'listo' THEN
+        UPDATE bicicletas 
+        SET estado = 'disponible' 
+        WHERE id_bicicleta = NEW.id_bicicleta;
+    END IF;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_bicicleta_mantenimiento` AFTER INSERT ON `mantenimientos` FOR EACH ROW BEGIN
+    IF NEW.id_bicicleta IS NOT NULL AND NEW.estado IN ('pendiente', 'en_proceso', 'critico') THEN
+        UPDATE bicicletas 
+        SET estado = 'mantenimiento' 
+        WHERE id_bicicleta = NEW.id_bicicleta;
+    END IF;
+END
+$$
+DELIMITER ;
+
+-- NOTA: trg_auditoria_mantenimiento fue ELIMINADO intencionalmente.
+-- La auditoría de cambios de estado la gestiona MantenimientoModel::actualizarEstado()
+-- directamente en PHP, usando el id_usuario de la sesión activa (no id_tecnico de la fila),
+-- lo que garantiza que se registra quién realmente realizó el cambio.
 
 -- --------------------------------------------------------
 
@@ -372,19 +405,20 @@ CREATE TABLE `usuarios` (
   `id_rol` int DEFAULT NULL,
   `fecha_actualizacion` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `telefono` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `foto_perfil` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL
+  `foto_perfil` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `theme` enum('light','dark') COLLATE utf8mb4_general_ci DEFAULT 'light'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `usuarios`
 --
 
-INSERT INTO `usuarios` (`id_usuarios`, `nombre`, `apellido`, `email`, `password`, `estado`, `fecha_registro`, `id_rol`, `fecha_actualizacion`, `telefono`, `foto_perfil`) VALUES
-(1, 'Liliana', 'Uribe', 'liliteamamos123@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 1, '2026-08-20 18:54:32', '3063142099', 'e3a058c9bcd87484e6b3e22666459cd3.jpg'),
-(2, 'Jorge', 'Nitales', 'JgeNital@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 2, '2026-08-20 18:54:32', '3002221144', NULL),
-(3, 'Carlos', 'Lopez', 'carlangas777@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 3, '2026-08-20 18:54:32', '3013332255', NULL),
-(4, 'Analisa', 'Melano', 'sinideas@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 4, '2026-08-20 18:54:32', '3053132077', NULL),
-(5, 'Cristiano', 'Ronaldo', 'thegoat@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 2, '2026-08-20 18:54:32', '3045142179', NULL);
+INSERT INTO `usuarios` (`id_usuarios`, `nombre`, `apellido`, `email`, `password`, `estado`, `fecha_registro`, `id_rol`, `fecha_actualizacion`, `telefono`, `foto_perfil`, `theme`) VALUES
+(1, 'Liliana', 'Uribe', 'liliteamamos123@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 1, '2026-08-20 18:54:32', '3063142099', 'e3a058c9bcd87484e6b3e22666459cd3.jpg', 'dark'),
+(2, 'Jorge', 'Nitales', 'JgeNital@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 2, '2026-08-20 18:54:32', '3002221144', NULL, 'light'),
+(3, 'Carlos', 'Lopez', 'carlangas777@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 3, '2026-08-20 18:54:32', '3013332255', NULL, 'light'),
+(4, 'Analisa', 'Melano', 'sinideas@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 4, '2026-08-20 18:54:32', '3053132077', NULL, 'light'),
+(5, 'Cristiano', 'Ronaldo', 'thegoat@mail.com', '$2y$10$6z8Oo1oyBBLWfSaoxmK2JeA5dASdAYdzQMBFJM9AF4n2Z/cA1US6i', 'activo', '2026-08-20 18:54:32', 2, '2026-08-20 18:54:32', '3045142179', NULL, 'light');
 
 --
 -- Indexes for dumped tables
@@ -534,7 +568,7 @@ ALTER TABLE `inventario_costos_arreglos`
 -- AUTO_INCREMENT for table `logs_auditoria`
 --
 ALTER TABLE `logs_auditoria`
-  MODIFY `id_log` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_log` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `mantenimientos`
@@ -637,51 +671,17 @@ ALTER TABLE `transacciones`
 --
 ALTER TABLE `usuarios`
   ADD CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY (`id_rol`) REFERENCES `roles` (`id_rol`);
-
---
--- Triggers `mantenimientos`
---
--- NOTA: trg_auditoria_mantenimiento fue ELIMINADO intencionalmente.
--- La auditoría de cambios de estado la gestiona MantenimientoModel::actualizarEstado()
--- directamente en PHP, usando el id_usuario de la sesión activa (no id_tecnico de la fila),
--- lo que garantiza que se registra quién realmente realizó el cambio.
--- Para eliminarlo en BD: DROP TRIGGER IF EXISTS trg_auditoria_mantenimiento;
-DELIMITER $$
-CREATE TRIGGER `trg_bicicleta_mantenimiento` AFTER INSERT ON `mantenimientos` FOR EACH ROW BEGIN
-    IF NEW.id_bicicleta IS NOT NULL AND NEW.estado IN ('pendiente', 'en_proceso', 'critico') THEN
-        UPDATE bicicletas 
-        SET estado = 'mantenimiento' 
-        WHERE id_bicicleta = NEW.id_bicicleta;
-    END IF;
-END
-$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trg_bicicleta_liberacion` AFTER UPDATE ON `mantenimientos` FOR EACH ROW BEGIN
-    IF NEW.id_bicicleta IS NOT NULL AND NEW.estado = 'listo' AND OLD.estado <> 'listo' THEN
-        UPDATE bicicletas 
-        SET estado = 'disponible' 
-        WHERE id_bicicleta = NEW.id_bicicleta;
-    END IF;
-END
-$$
-DELIMITER ;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
 USE `ebike_mantenimiento`;
 SELECT * FROM usuarios WHERE nombre = 'Liliana';
 SELECT * FROM usuarios WHERE nombre = 'Emanuel';
 SELECT * FROM inventario_costos_arreglos;
 SELECT * FROM usuarios;
 DESCRIBE usuarios;
-
 UPDATE usuarios SET estado = 'activo' WHERE id_usuarios = 6;
-
 ALTER TABLE `usuarios` ADD COLUMN `theme` ENUM('light', 'dark') DEFAULT 'light';
-
 UPDATE `usuarios` SET `theme` = 'dark' WHERE `id_usuarios` = 1;
-
