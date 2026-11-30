@@ -28,6 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         u.estado,
                         u.telefono,
                         u.foto_perfil,
+                        u.theme,
                         r.nombre_rol
                     FROM usuarios u
                     INNER JOIN roles r ON u.id_rol = r.id_rol
@@ -54,6 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $_SESSION["rol"]         = $usuario["nombre_rol"];
                     $_SESSION["telefono"]    = $usuario["telefono"];
                     $_SESSION["foto_perfil"] = $usuario["foto_perfil"] ?? null;
+                    $_SESSION["theme"]       = $usuario["theme"];
 
                     switch ($usuario["nombre_rol"]) {
                         case "Administrador":

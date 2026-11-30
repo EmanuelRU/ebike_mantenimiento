@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /* Paleta de colores institucional del proyecto */
   --color-on-tertiary-fixed: #141d20;
   --color-secondary-container: #abf4ac;
   --color-primary-fixed: #d7e4ec;
@@ -50,7 +51,6 @@
   --color-background: #f8fafb;
   --color-on-secondary-fixed-variant: #07521d;
 
-  /* Espaciados personalizados usados en el layout */
   --spacing-gutter: 24px;
   --spacing-md: 24px;
   --spacing-margin-desktop: 64px;
@@ -61,7 +61,6 @@
   --spacing-margin-mobile: 16px;
   --spacing-xl: 80px;
 
-  /* Fuentes y tipografía */
   --font-label-sm: "Inter", sans-serif;
   --font-headline-lg: "Montserrat", sans-serif;
   --font-body-md: "Inter", sans-serif;
@@ -104,4 +103,68 @@
   --text-headline-md: 24px;
   --text-headline-md--line-height: 32px;
   --text-headline-md--font-weight: 600;
+}
+
+
+@layer base {
+  .dark {
+    --color-background: #0d1316;
+    --color-on-background: #e3e7e9;
+
+    --color-surface: #0d1316;
+    --color-on-surface: #e3e7e9;
+    --color-surface-variant: #273136;
+    --color-on-surface-variant: #b3bec3;
+
+    --color-surface-dim: #0d1316;
+    --color-surface-bright: #2c373d;
+    --color-surface-container-lowest: #080c0e;
+    --color-surface-container-low: #131b1f;
+    --color-surface-container: #182227;
+    --color-surface-container-high: #212c32;
+    --color-surface-container-highest: #2b383f;
+
+    --color-inverse-surface: #e3e7e9;
+    --color-inverse-on-surface: #141c20;
+    --color-surface-tint: #9fb3bd;
+
+    --color-primary: #b6c8d1;
+    --color-on-primary: #102027;
+    --color-primary-container: #22353f;
+    --color-on-primary-container: #d7e4ec;
+    --color-inverse-primary: #263238;
+
+    --color-secondary: #86d392;
+    --color-on-secondary: #06210c;
+    --color-secondary-container: #184a22;
+    --color-on-secondary-container: #abf4ac;
+
+    --color-tertiary: #b7c5cb;
+    --color-on-tertiary: #142025;
+    --color-tertiary-container: #26343a;
+    --color-on-tertiary-container: #dbe4e8;
+
+    --color-primary-fixed: #d7e4ec;
+    --color-primary-fixed-dim: #bbc8d0;
+    --color-on-primary-fixed: #111d23;
+    --color-on-primary-fixed-variant: #3c494f;
+
+    --color-secondary-fixed: #abf4ac;
+    --color-secondary-fixed-dim: #90d792;
+    --color-on-secondary-fixed: #002107;
+    --color-on-secondary-fixed-variant: #07521d;
+
+    --color-tertiary-fixed: #dbe4e8;
+    --color-tertiary-fixed-dim: #bfc8cc;
+    --color-on-tertiary-fixed: #141d20;
+    --color-on-tertiary-fixed-variant: #3f484c;
+
+    --color-error: #ffb4ab;
+    --color-on-error: #690005;
+    --color-error-container: #93000a;
+    --color-on-error-container: #ffdad6;
+
+    --color-outline: #859096;
+    --color-outline-variant: #3a454b;
+  }
 }

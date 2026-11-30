@@ -680,3 +680,8 @@ SELECT * FROM usuarios;
 DESCRIBE usuarios;
 
 UPDATE usuarios SET estado = 'activo' WHERE id_usuarios = 6;
+
+ALTER TABLE `usuarios` ADD COLUMN `theme` ENUM('light', 'dark') DEFAULT 'light';
+
+UPDATE `usuarios` SET `theme` = 'dark' WHERE `id_usuarios` = 1;
+

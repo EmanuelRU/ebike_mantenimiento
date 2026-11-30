@@ -24,7 +24,7 @@ if (isset($_GET["success"]) && $_GET["success"] === "1") {
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="<?= ($_SESSION['theme'] ?? 'light') === 'dark' ? 'dark' : '' ?>">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -38,7 +38,7 @@ if (isset($_GET["success"]) && $_GET["success"] === "1") {
 
 <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm px-margin-mobile py-sm flex justify-between items-center transition-all duration-300">
   <div class="flex items-center gap-3">
-    <img src="../assets/img/ems.png" alt="Logo EMS" class="h-8 w-auto" />
+    <img id="ems-logo" src="<?= ($_SESSION['theme'] ?? 'light') === 'dark' ? '../assets/img/ems_dark.png' : '../assets/img/ems.png' ?>" alt="Logo EMS" class="h-8 w-auto" />
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-secondary sm:hidden">EBike</h1>
   </div>
   <nav class="hidden md:flex items-center justify-end gap-6 w-full">
@@ -138,11 +138,15 @@ if (isset($_GET["success"]) && $_GET["success"] === "1") {
     </div>
 
     <div class="pt-4 border-t border-outline-variant/20 flex justify-end">
-      <a href="../../config/procesarLogout.php" class="px-5 py-2.5 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-white transition-colors text-sm font-semibold flex items-center gap-2">
+      <button id="theme-toggle" type="button" class="px-4 py-2 rounded-lg transition-colors text-sm font-semibold flex items-center gap-2 ml-3 cursor-pointer">
+        <span id="theme-icon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+        <span id="theme-text">Modo Oscuro</span>
+    </button>
+      <a href="../../config/procesarLogout.php" class="px-5 py-2.5 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-white transition-colors text-sm font-semibold flex items-center gap-2 ml-3">
         <span class="material-symbols-outlined text-[18px]">logout</span>
         Cerrar Sesión
       </a>
-      <a href="edit_profile.php" class="px-5 py-2.5 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-600 hover:text-white transition-colors text-sm font-semibold flex items-center gap-2 ml-3">
+      <a href="edit_profile.php" class="px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold flex items-center gap-2 ml-3">
         <span class="material-symbols-outlined text-[18px]">edit</span>
         Editar Perfil
       </a>

@@ -13,7 +13,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="<?= ($_SESSION['theme'] ?? 'light') === 'dark' ? 'dark' : '' ?>">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -28,7 +28,7 @@ if (isset($_SESSION["rol"]) && in_array($_SESSION["rol"], ["Usuario", "Invitado"
 
 <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm px-margin-mobile py-sm flex justify-between items-center transition-all duration-300">
   <div class="flex items-center gap-3">
-    <img src="assets/img/ems.png" alt="Logo EMS" class="h-8 w-auto" />
+    <img id="ems-logo" src="<?= ($_SESSION['theme'] ?? 'light') === 'dark' ? 'assets/img/ems_dark.png' : 'assets/img/ems.png' ?>" alt="Logo EMS" class="h-8 w-auto" />
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-secondary sm:hidden">EBike</h1>
   </div>
   <nav class="hidden md:flex items-center justify-end gap-6 w-full">

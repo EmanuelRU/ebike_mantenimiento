@@ -112,3 +112,78 @@ document.addEventListener("click", (e) => {
     menu.classList.add("oculto");
   }
 });
+
+function syncThemeButtonUI(isDark) {
+  const icon = document.getElementById('theme-icon');
+  const text = document.getElementById('theme-text');
+
+  if (icon) {
+    icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+  }
+  if (text) {
+    text.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+  }
+}
+
+async function persistUserTheme(theme) {
+  try {
+    const body = new URLSearchParams({ theme });
+
+    const response = await fetch('../../controllers/GuardarTemaController.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: body.toString()
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+  } catch (error) {
+    console.error('No se pudo guardar el tema en el servidor:', error);
+  }
+}
+
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (!toggleBtn) return;
+
+  const htmlEl = document.documentElement;
+  syncThemeButtonUI(htmlEl.classList.contains('dark'));
+
+  toggleBtn.addEventListener('click', () => {
+    const isDarkNow = htmlEl.classList.toggle('dark');
+    const nextTheme = isDarkNow ? 'dark' : 'light';
+
+    syncThemeButtonUI(isDarkNow);
+    persistUserTheme(nextTheme);
+  });
+}
+
+function syncBrandLogo(isDark) {
+  const logo = document.getElementById('ems-logo');
+  if (!logo) return;
+
+  const currentSrc = logo.getAttribute('src') || '';
+  const hasViewsPrefix = currentSrc.includes('../assets/img/');
+  const basePath = hasViewsPrefix ? '../assets/img/' : 'assets/img/';
+
+  logo.setAttribute('src', isDark ? `${basePath}ems_dark.png` : `${basePath}ems.png`);
+}
+
+function syncThemeButtonUI(isDark) {
+  const icon = document.getElementById('theme-icon');
+  const text = document.getElementById('theme-text');
+
+  if (icon) {
+    icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+  }
+  if (text) {
+    text.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+  }
+
+  syncBrandLogo(isDark);
+}
+
+document.addEventListener('DOMContentLoaded', initThemeToggle);

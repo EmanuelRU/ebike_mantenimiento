@@ -8,7 +8,7 @@ if (!isset($_SESSION["id_usuarios"])) {
 ?>
 
 <!DOCTYPE html>
-<html class="light" lang="es">
+<html lang="es" class="<?= ($_SESSION['theme'] ?? 'light') === 'dark' ? 'dark' : '' ?>">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -18,6 +18,99 @@ if (!isset($_SESSION["id_usuarios"])) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../assets/css/styles.css"/>
+  <style>
+    html.dark header {
+      background-color: rgba(13, 19, 22, 0.88);
+      border-bottom: 1px solid #3a454b;
+    }
+    html.dark nav a.text-secondary.bg-secondary-container\/20 {
+      background-color: rgba(40, 107, 51, 0.24);
+      color: #8ce097;
+    }
+    html.dark header > nav a:hover {
+      background-color: #1f2b31;
+      color: #e3e7e9;
+    }
+    html.dark nav.md\:flex a:hover {
+      background-color: #1f2b31;
+      color: #e3e7e9;
+    }
+    html.dark #menu {
+      background-color: #161f24;
+      border: 1px solid #3a454b;
+    }
+    html.dark #menu a {
+      color: #e3e7e9;
+    }
+    html.dark #menu a:hover {
+      background-color: #1f2b31;
+      color: #e3e7e9;
+    }
+    html.dark #menu a.text-error {
+      color: #ffb4ab;
+    }
+    html.dark #menu a.text-error:hover {
+      background-color: #4a1515;
+      color: #ffb4ab;
+    }
+    html.dark main h2,
+    html.dark main h3,
+    html.dark main .text-primary,
+    html.dark #modal-nuevo h3 {
+      color: #e3e7e9;
+    }
+    html.dark main p,
+    html.dark main .text-on-surface-variant,
+    html.dark main .text-outline,
+    html.dark #modal-nuevo label,
+    html.dark #modal-nuevo .text-outline {
+      color: #b4bec3;
+    }
+    html.dark #modal-nuevo .border-surface-variant {
+      border-color: #2c373d;
+    }
+    html.dark #search-input {
+      background-color: #161f24;
+      color: #e3e7e9;
+      border-color: #3a454b;
+    }
+    html.dark #search-input::placeholder {
+      color: #8b969c;
+    }
+    html.dark main button.bg-primary {
+      background-color: #263840;
+      color: #e3e7e9;
+    }
+    html.dark #inventory-grid article {
+      background-color: #161f24;
+      border-color: #2c373d;
+    }
+    html.dark #inventory-grid article .bg-surface-container-low {
+      background-color: #1f2b31;
+    }
+    html.dark #inventory-grid article img.mix-blend-multiply {
+      mix-blend-mode: normal;
+      opacity: 1;
+    }
+    html.dark #inventory-grid article .border-outline-variant\/30 {
+      border-color: rgba(169, 179, 184, 0.2);
+    }
+    html.dark #modal-nuevo > div {
+      background-color: #161f24;
+      border-color: #3a454b;
+      color: #e3e7e9;
+    }
+    html.dark #modal-nuevo input,
+    html.dark #modal-nuevo select {
+      background-color: #0d1316;
+      color: #e3e7e9;
+      border-color: #3a454b;
+    }
+    html.dark nav.md\:hidden {
+      background-color: #161f24;
+      border-top: 1px solid #3a454b;
+    }
+  </style>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     tailwind.config = {
@@ -66,7 +159,7 @@ if (!isset($_SESSION["id_usuarios"])) {
 <body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
   <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm px-margin-mobile py-sm flex justify-between items-center transition-all duration-300">
     <div class="flex items-center gap-3">
-      <img src="../assets/img/ems.png" alt="Logo EMS" class="h-8 w-auto" />
+    <img id="ems-logo" src="<?= ($_SESSION['theme'] ?? 'light') === 'dark' ? '../assets/img/ems_dark.png' : '../assets/img/ems.png' ?>" alt="Logo EMS" class="h-8 w-auto" />
       <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-secondary sm:hidden">EBike</h1>
     </div>
     <nav class="hidden md:flex items-center justify-end gap-6 w-full">
