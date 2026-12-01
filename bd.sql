@@ -25,8 +25,10 @@ SET time_zone = "+00:00";
 
 --
 -- Table structure for table `alquileres`
---
-
+-- 
+drop DATABASE IF EXISTS `ebike_mantenimiento`;
+CREATE DATABASE `ebike_mantenimiento` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+use `ebike_mantenimiento`;
 CREATE TABLE `alquileres` (
   `id_usuarios` int DEFAULT NULL,
   `id_bicicleta` int DEFAULT NULL,
@@ -685,3 +687,69 @@ DESCRIBE usuarios;
 UPDATE usuarios SET estado = 'activo' WHERE id_usuarios = 6;
 ALTER TABLE `usuarios` ADD COLUMN `theme` ENUM('light', 'dark') DEFAULT 'light';
 UPDATE `usuarios` SET `theme` = 'dark' WHERE `id_usuarios` = 1;
+
+use ebike_mantenimiento;
+select * from usuarios where nombre = 'Liliana';
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS sp_cambiar_estado_mantenimiento $$
+
+CREATE PROCEDURE sp_cambiar_estado_mantenimiento(
+    IN p_id_manten INT,
+    IN p_nuevo_estado VARCHAR(30),
+    IN p_id_empleado INT
+)
+BEGIN
+    DECLARE v_estado_anterior VARCHAR(30);
+    DECLARE v_existe INT DEFAULT 0;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    IF p_nuevo_estado NOT IN ('pendiente', 'en_proceso', 'critico', 'listo') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Estado no válido. Use: pendiente, en_proceso, critico o listo.';
+    END IF;
+
+    START TRANSACTION;
+
+    SELECT COUNT(*), MAX(estado)
+      INTO v_existe, v_estado_anterior
+      FROM mantenimientos
+     WHERE id_manten = p_id_manten
+     FOR UPDATE;
+
+    IF v_existe = 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'El mantenimiento indicado no existe.';
+    END IF;
+
+    UPDATE mantenimientos
+       SET estado = p_nuevo_estado,
+           fecha_salida = CASE
+               WHEN p_nuevo_estado = 'listo' THEN COALESCE(fecha_salida, NOW())
+               ELSE fecha_salida
+           END
+     WHERE id_manten = p_id_manten;
+
+    INSERT INTO logs_auditoria (
+        id_manten,
+        estado_anterior,
+        estado_nuevo,
+        id_empleado,
+        fecha_hora
+    ) VALUES (
+        p_id_manten,
+        v_estado_anterior,
+        p_nuevo_estado,
+        p_id_empleado,
+        NOW()
+    );
+
+    COMMIT;
+END $$
+
+DELIMITER ;

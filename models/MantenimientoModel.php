@@ -145,12 +145,17 @@ class MantenimientoModel {
         }
     }
 
-    /**
-     * Actualiza el estado de una orden y registra el evento en logs_auditoria.
-     */
+    
+     
     public function actualizarEstado(int $id, string $estado, ?int $idUsuario = null): bool {
         try {
-            // Consultar el estado anterior para la bitácora
+            $estadoNormalizado = strtolower(trim($estado));
+            if ($estadoNormalizado === 'crítico') {
+                $estadoNormalizado = 'critico';
+            } elseif ($estadoNormalizado === 'completado') {
+                $estadoNormalizado = 'listo';
+            }
+
             $stmtActual = $this->pdo->prepare("SELECT estado FROM mantenimientos WHERE id_manten = :id LIMIT 1");
             $stmtActual->execute([':id' => $id]);
             $fila = $stmtActual->fetch(PDO::FETCH_ASSOC);
@@ -159,57 +164,30 @@ class MantenimientoModel {
                 return false;
             }
 
-            $estadoAnterior = $fila['estado'];
-
-            // Si el estado es el mismo, no hay nada que hacer
-            if ($estadoAnterior === $estado) {
+           
+            if ($fila['estado'] === $estadoNormalizado) {
                 return true;
             }
 
-            $this->pdo->beginTransaction();
+            $stmt = $this->pdo->prepare(
+                "CALL sp_cambiar_estado_mantenimiento(:id_manten, :nuevo_estado, :id_empleado)"
+            );
+            $stmt->bindValue(':id_manten', $id, PDO::PARAM_INT);
+            $stmt->bindValue(':nuevo_estado', $estadoNormalizado, PDO::PARAM_STR);
+            $stmt->bindValue(':id_empleado', $idUsuario, $idUsuario !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);
 
-            // Si el nuevo estado es 'listo', fijar fecha_salida
-            if ($estado === 'listo') {
-                $sql = "UPDATE mantenimientos SET estado = :estado, fecha_salida = NOW() WHERE id_manten = :id";
-            } else {
-                $sql = "UPDATE mantenimientos SET estado = :estado WHERE id_manten = :id";
-            }
+            $ok = $stmt->execute();
+            $stmt->closeCursor();
 
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([
-                ':estado' => $estado,
-                ':id'     => $id
-            ]);
+            return $ok;
 
-            // Insertar log de auditoría directamente en PHP con el usuario real de la sesión.
-            // (No dependemos solo del trigger, ya que el trigger usa id_tecnico de la fila,
-            //  no el usuario que hizo el cambio en esta sesión.)
-            $sqlLog = "INSERT INTO logs_auditoria
-                           (id_manten, estado_anterior, estado_nuevo, id_empleado, fecha_hora)
-                       VALUES (:id_manten, :estado_anterior, :estado_nuevo, :id_empleado, NOW())";
-            $stmtLog = $this->pdo->prepare($sqlLog);
-            $stmtLog->execute([
-                ':id_manten'      => $id,
-                ':estado_anterior' => $estadoAnterior,
-                ':estado_nuevo'   => $estado,
-                ':id_empleado'    => $idUsuario ?: null
-            ]);
-
-            $this->pdo->commit();
-            return true;
-
-        } catch (\Exception $e) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
-            }
+        } catch (\PDOException $e) {
             error_log("Error en MantenimientoModel::actualizarEstado: " . $e->getMessage());
             return false;
         }
     }
 
-    /**
-     * Obtiene una orden de mantenimiento por su ID junto con sus repuestos asociados.
-     */
+    
     public function obtenerPorId(int $id): ?array {
         try {
             $sql = "SELECT 
