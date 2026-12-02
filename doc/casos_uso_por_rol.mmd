@@ -1,41 +1,32 @@
 flowchart TB
-    subgraph Actor_Usuario ["Usuario (ROL: USER)"]
-        U1[Registrarse / iniciar sesión]
-        U2[Consultar bicicletas disponibles]
-        U3[Alquilar bicicleta]
-        U4[Realizar pago de alquiler]
-        U5[Usar y devolver bicicleta]
-        U6[Ver historial de alquileres]
-    end
-
-    subgraph Actor_Tecnico ["Técnico (ROL: TECNICO)"]
-        T1[Iniciar sesión]
-        T2[Recibir bicicleta en mantenimiento]
-        T3[Diagnosticar y registrar orden]
-        T4[Asignar repuestos de inventario]
-        T5[Ejecutar reparación]
-        T6[Actualizar estado a listo]
-        T7[Consultar inventario de repuestos]
-    end
-
-    subgraph Actor_Administrador ["Administrador (ROL: ADMIN)"]
+    subgraph Rol_Administrador ["Administrador (ROL: Administrador)"]
         A1[Iniciar sesión]
         A2[Gestionar usuarios y roles]
-        A3[Gestionar estaciones y bicicletas]
-        A4[Gestionar tarifas]
-        A5[Ver reportes del sistema]
-        A6[Auditar logs del sistema]
+        A3[Registrar técnico]
+        A4[Desactivar técnico]
+        A5[Consultar dashboard y reportes]
+        A6[Consultar auditoría]
     end
 
-    subgraph Actor_Gerente ["Gerente (ROL: GERENTE)"]
+    subgraph Rol_Gerente ["Gerente (ROL: Gerente)"]
         G1[Iniciar sesión]
-        G2[Supervisar alquileres y transacciones]
-        G3[Ver reportes financieros]
-        G4[Aprobar ajustes de tarifas]
-        G5[Consultar auditoría]
+        G2[Consultar dashboard y reportes]
+        G3[Supervisar mantenimientos]
+        G4[Consultar auditoría]
     end
 
-    subgraph Actor_Invitado ["Invitado (ROL: INVITADO)"]
-        I1[Ver catálogo público de bicicletas]
-        I2[Consultar estaciones disponibles]
+    subgraph Rol_Tecnico ["Técnico (ROL: Técnico)"]
+        T1[Iniciar sesión]
+        T2[Consultar mantenimientos]
+        T3[Crear orden de mantenimiento]
+        T4[Registrar diagnóstico y costos]
+        T5[Actualizar estado de orden]
+        T6[Gestionar inventario de repuestos]
+        T7[Ajustar stock de repuestos]
+        T8[Consultar auditoría]
+    end
+
+    subgraph Rol_Restringido ["Roles restringidos (Usuario / Invitado)"]
+        R1[Iniciar sesión]
+        R2[Acceso denegado a módulos operativos]
     end

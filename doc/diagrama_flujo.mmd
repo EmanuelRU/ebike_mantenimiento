@@ -6,35 +6,26 @@ flowchart TD
     D --> E
     E --> F{¿Credenciales válidas?}
     F -->|No| E
-    F -->|Sí| G[Dashboard por rol]
-    G --> H[Buscar bicicleta disponible]
-    H --> I{¿Hay bicicleta?}
-    I -->|No| J[Solicitar en otra estación]
-    I -->|Sí| K[Seleccionar bicicleta y tarifa]
-    K --> L[Realizar pago]
-    L --> M{¿Pago aprobado?}
-    M -->|No| L
-    M -->|Sí| N[Crear alquiler y generar QR]
-    N --> O[Desbloquear bicicleta]
-    O --> P[Usuario usa la bicicleta]
-    P --> Q[Finalizar uso y devolver a estación]
-    Q --> R[Registrar transacción y cerrar alquiler]
-    R --> S[Fin]
+    F -->|Sí| G{¿Rol autorizado?}
+    G -->|No| H[Pantalla de acceso restringido]
+    G -->|Sí| I[Dashboard por rol]
+    I --> J[Consultar mantenimientos]
+    J --> K[Crear o seleccionar orden]
+    K --> L[Registrar diagnóstico y costos]
+    L --> M[Actualizar estado de la orden]
+    M --> N{¿Reparado?}
+    N -->|No| L
+    N -->|Sí| O[Marcar como listo]
+    O --> P[Registrar auditoría]
+    P --> Q[Fin]
 
-    subgraph Mantenimiento
-        T[Técnico recibe bicicleta] --> U[Diagnosticar falla]
-        U --> V[Crear orden de mantenimiento]
-        V --> W[Asignar repuestos]
-        W --> X[Ejecutar reparación]
-        X --> Y{¿Reparado?}
-        Y -->|No| V
-        Y -->|Sí| Z[Marcar como listo y liberar bicicleta]
-        Z --> S
+    subgraph Inventario
+        R[Consultar repuestos] --> S[Agregar repuesto]
+        S --> T[Ajustar stock]
+        T --> U[Verificar stock mínimo]
     end
 
-    subgraph Administración
-        AA[Administrador/Gerente] --> AB[Gestionar usuarios y roles]
-        AB --> AC[Gestionar estaciones y tarifas]
-        AC --> AD[Consultar reportes y auditoría]
-        AD --> S
+    subgraph Administracion
+        V[Administrador/Gerente] --> W[Gestionar técnicos]
+        W --> X[Consultar reportes y auditoría]
     end

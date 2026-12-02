@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Web["Servidor Web PHP"]
+        Config["config/\n(conexion.php, procesarLogin, procesarLogout)"]
+        Controllers["controllers/\n(Maintenance, Inventory, Register, Deactivate,\nProfile, GuardarTema, obtener_*)"]
+        Models["models/\n(MantenimientoModel, InventarioModel, Usuario)"]
+        Views["frontend/views/\n(login, maintenance, detail, inventory,\naudit, profile, ...)"]
+        Assets["frontend/assets/\n(JS: components.js, data.js; CSS)"]
+    end
+
+    DB[(MySQL)]
+    Browser["Navegador"]
+
+    Browser --> Views
+    Views --> Assets
+    Views --> Controllers
+    Controllers --> Models
+    Models --> DB
+    Config --> Controllers
+    Config --> Models

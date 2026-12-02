@@ -1,0 +1,16 @@
+flowchart TB
+    Admin[Administrador]
+    Gerente[Gerente]
+    Tecnico[Tecnico]
+    Usuario[Usuario / Invitado]
+
+    Browser[Navegador web]
+    EMS["EMS - eBike Management System\n(PHP 8 MVC)"]
+    MySQL[(MySQL - bd.sql)]
+
+    Admin --> Browser
+    Gerente --> Browser
+    Tecnico --> Browser
+    Usuario --> Browser
+    Browser --> EMS
+    EMS --> MySQL

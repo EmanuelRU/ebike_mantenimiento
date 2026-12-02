@@ -1,0 +1,7 @@
+flowchart TB
+    Browser["Navegador\n(HTML/CSS/JS Vanilla + Tailwind)"]
+    Web["Servidor Web PHP\n(frontend/index.php, views/, controllers/)"]
+    DB[(MySQL PDO)]
+
+    Browser -- "HTTP requests / JSON endpoints" --> Web
+    Web -- "PDO queries" --> DB

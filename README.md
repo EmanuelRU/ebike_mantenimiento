@@ -1,6 +1,6 @@
 # 🚲 EMS — eBike Management System
 
-Sistema integral de gestión de mantenimiento y taller para bicicletas eléctricas (e-Bikes), desarrollado con arquitectura **MVC ligera** en **PHP 8 + MySQL (PDO) + JavaScript Vanilla + Tailwind CSS**.
+Sistema integral de gestión de mantenimiento y taller para bicicletas eléctricas (e-Bikes), desarrollado con arquitectura **MVC ligera** en **PHP 8 + MySQL (PDO) + JavaScript Vanilla + Tailwind CSS** (compilado vía npm/@tailwindcss), con librerías Chart.js y SweetAlert2.
 
 ---
 
@@ -16,6 +16,7 @@ Sistema integral de gestión de mantenimiento y taller para bicicletas eléctric
    - [6. Estilos Globales (`frontend/assets/css/`)](#6-estilos-globales-frontendassetscss)
 4. [Elementos Eliminados o Limpiados](#-elementos-eliminados-o-limpiados)
 5. [Guía de Credenciales y Pruebas](#-guía-de-credenciales-y-pruebas)
+6. [Documentación Adicional (`doc/`)](#-documentación-adicional-doc)
 
 ---
 
@@ -42,11 +43,16 @@ ebike_mantenimiento/
 │   └── procesarLogout.php       # Destrucción limpia de sesión y redirección
 │
 ├── controllers/
-│   ├── AuthController.php       # Controlador orientado a objetos para autenticación
 │   ├── MaintenanceController.php# Controlador de acciones POST (guardar y actualizar_estado)
 │   ├── InventoryController.php  # Controlador de acciones de inventario (guardar y actualizar_stock)
+│   ├── RegisterController.php   # Registro de técnicos
+│   ├── DeactivateController.php # Desactivación de técnicos (solo administrador)
+│   ├── ProfileController.php    # Actualización de perfil de usuario
+│   ├── GuardarTemaController.php # Guardado de preferencia de tema
 │   ├── obtener_mantenimientos.php # Endpoint JSON protegido con sesión para mantenimientos
-│   └── obtener_inventario.php   # Endpoint JSON protegido con sesión para consultar repuestos
+│   ├── obtener_inventario.php   # Endpoint JSON protegido con sesión para consultar repuestos
+│   ├── obtener_auditoria.php    # Endpoint JSON para auditoría
+│   └── obtener_bicicletas.php   # Endpoint JSON para bicicletas
 │
 ├── models/
 │   ├── MantenimientoModel.php   # Modelo PDO para registro y actualización en MySQL
@@ -58,14 +64,21 @@ ebike_mantenimiento/
 │   ├── assets/
 │   │   ├── css/
 │   │   │   ├── styles.css       # Estilos globales, animaciones y clases de soporte
+│   │   │   ├── input.css        # CSS fuente de Tailwind (directivas @tailwind)
+│   │   │   ├── output.css       # CSS compilado y minificado por @tailwindcss/cli
 │   │   │   ├── loginstyles.css  # Estilos del módulo de login
 │   │   │   ├── logoutstyles.css # Estilos de pantalla de sesión cerrada
 │   │   │   └── unauthorizedstyles.css # Estilos de pantalla de acceso denegado
 │   │   ├── img/
-│   │   │   └── ems.png          # Logotipo oficial EMS
+│   │   │   ├── ems.png          # Logotipo oficial EMS (claro)
+│   │   │   ├── ems_dark.png     # Logotipo oficial EMS (oscuro)
+│   │   │   ├── login_img.jpg    # Imagen decorativa del módulo de login
+│   │   │   └── logout_img.jpg   # Imagen decorativa de pantalla de cierre de sesión
 │   │   └── js/
 │   │       ├── components.js    # Utilidades (escapeHtml, getStatusBadge, formatDate, toggleMenu)
-│   │       └── data.js          # Sincronización con BD (fetchBackendOrders) y datos locales
+│   │       ├── data.js          # Sincronización con BD (fetchBackendOrders) y datos locales
+│   │       ├── chart.umd.min.js # Librería de gráficos para el dashboard
+│   │       └── sweetalert2@11.js # Librería de alertas modales (SweetAlert2)
 │   └── views/
 │       ├── login.php            # Formulario de autenticación
 │       ├── logout.php           # Confirmación de salida
@@ -74,9 +87,33 @@ ebike_mantenimiento/
 │       ├── detail.php           # Diagnóstico y registro de nueva orden
 │       ├── inventory.php        # Gestión de repuestos y stock
 │       ├── audit.php            # Historial y auditoría de cambios
-│       └── profile.php          # Perfil del usuario activo
+│       ├── profile.php          # Perfil del usuario activo
+│       ├── register.php         # Registro de nuevos técnicos
+│       ├── edit_profile.php     # Edición de perfil de usuario
+│       ├── deactivate.php       # Desactivación de técnicos
+│       ├── cajetilla1.php       # Componente/vista auxiliar (cajetilla 1)
+│       ├── cajetilla2.php       # Componente/vista auxiliar (cajetilla 2)
+│       └── cajetilla3.php       # Componente/vista auxiliar (cajetilla 3)
 │
+├── doc/                         # Documentación técnica y diagramas de arquitectura
+│   ├── C1_context.mmd           # Diagrama C1 (Contexto) - Mermaid
+│   ├── C2_container.mmd         # Diagrama C2 (Contenedores) - Mermaid
+│   ├── C3_component.mmd         # Diagrama C3 (Componentes) - Mermaid
+│   ├── modelo_relacional.mmd    # Modelo relacional de base de datos - Mermaid
+│   ├── diagrama_flujo.mmd       # Diagrama de flujo de procesos - Mermaid
+│   ├── casos_uso_por_rol.mmd    # Casos de uso por rol - Mermaid
+│   ├── Manual_Tecnico_EMS.docx  # Manual técnico del sistema
+│   ├── MANUAL_TECNICO.md        # Manual técnico en Markdown
+│   ├── Manual_Usuario_EMS.docx  # Manual de usuario del sistema
+│   ├── MANUAL_USUARIO.md        # Manual de usuario en Markdown
+│   ├── Arquitectura_visual.jpg  # Imagen de arquitectura visual
+│   └── Modelo_logico.jpg        # Imagen del modelo lógico
+│
+├── uploads/                     # Directorio de archivos subidos (ej. imágenes de repuestos)
 ├── bd.sql                       # Esquema y datos semilla corregidos y optimizados
+├── package.json                 # Configuración de npm y scripts de Tailwind CSS
+├── package-lock.json            # Bloqueo de versiones de dependencias npm
+├── .gitignore                   # Archivos y directorios ignorados por Git
 └── README.md                    # Documentación técnica completa
 ```
 
@@ -226,6 +263,29 @@ A continuación se detalla cada cambio aplicado, organizado por componente, con 
 6. **Librerías CSS no utilizadas:** Se retiró el enlace a `bootstrap-icons.min.css` en `login.php` (la página utiliza iconos SVG inline).
 7. **Código muerto en `data.js`:** Se eliminaron las estructuras redundantes `statuses` y `serviceTypes` dentro de `defaultData` que no eran consumidas por el script.
 8. **Diálogos `window.prompt()` en Inventario:** Se eliminaron las alertas y capturas nativas de texto del navegador para la creación de repuestos, reemplazándolas por un formulario modal con validaciones, preview y respuesta reactiva.
+
+---
+
+## 📚 Documentación Adicional (`doc/`)
+
+El directorio `doc/` contiene la documentación técnica completa y los diagramas de arquitectura del sistema:
+
+| Archivo | Descripción |
+|---------|-------------|
+| `C1_context.mmd` | Diagrama C1 de Contexto (nivel de sistema) en Mermaid |
+| `C2_container.mmd` | Diagrama C2 de Contenedores en Mermaid |
+| `C3_component.mmd` | Diagrama C3 de Componentes en Mermaid |
+| `modelo_relacional.mmd` | Modelo relacional de base de datos en Mermaid |
+| `diagrama_flujo.mmd` | Diagrama de flujo de procesos del sistema |
+| `casos_uso_por_rol.mmd` | Casos de uso detallados por rol de usuario |
+| `Manual_Tecnico_EMS.docx` | Manual técnico del sistema (Word) |
+| `MANUAL_TECNICO.md` | Manual técnico del sistema (Markdown) |
+| `Manual_Usuario_EMS.docx` | Manual de usuario del sistema (Word) |
+| `MANUAL_USUARIO.md` | Manual de usuario del sistema (Markdown) |
+| `Arquitectura_visual.jpg` | Imagen de arquitectura visual del sistema |
+| `Modelo_logico.jpg` | Imagen del modelo lógico de base de datos |
+
+Los diagramas Mermaid (`.mmd`) pueden renderizarse con cualquier visor de Mermaid o la extensión correspondiente en editores como VS Code.
 
 ---
 

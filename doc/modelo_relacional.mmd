@@ -1,29 +1,12 @@
 erDiagram
-    USUARIOS ||--o{ ALQUILERES : realiza
-    USUARIOS }o--|| ROLES : tiene_rol
-    USUARIOS ||--|| METODOS_PAGO : posee
+    ROLES ||--o{ USUARIOS : asigna
+    USUARIOS ||--o{ MANTENIMIENTOS : tecnico
     USUARIOS ||--o{ LOGS_AUDITORIA : registra
-    USUARIOS ||--o{ MANTENIMIENTOS : tecnico_encargado
-
-    ROLES ||--o{ USUARIOS : asigna_a
-
-    ALQUILERES }o--|| BICICLETAS : usa
-    ALQUILERES }o--|| ESTACION : estacion_origen
-    ALQUILERES }o--|| ESTACION : estacion_destino
-    ALQUILERES ||--|| TRANSACCIONES : genera
 
     BICICLETAS }o--|| ESTACION : estacionada_en
     BICICLETAS ||--o{ MANTENIMIENTOS : requiere
-    BICICLETAS ||--o{ REGISTRO_ENERGIA : registra
 
-    ESTACION ||--o{ REGISTRO_ENERGIA : registra
-
-    MANTENIMIENTOS }o--|| INVENTARIO_COSTOS_ARREGLOS : usa_repuesto
-    MANTENIMIENTOS ||--o{ LOGS_AUDITORIA : genera_log
     MANTENIMIENTOS ||--o{ MANTENIMIENTO_REPUESTOS : detalla
+    MANTENIMIENTOS ||--o{ LOGS_AUDITORIA : genera
 
     INVENTARIO_COSTOS_ARREGLOS ||--o{ MANTENIMIENTO_REPUESTOS : se_asigna
-
-    METODOS_PAGO ||--|| TRANSACCIONES : paga_con
-
-    TARIFAS }o--|| ALQUILERES : aplica_a
